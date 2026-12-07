@@ -1,0 +1,18 @@
+# sdkconfig.defaults — riscv-debugging / Waveshare ESP32-C5-Zero
+#
+# Choices the walkthrough in riscv-debugging demo depend on:
+#
+# - FREERTOS_HZ=100: demo_task sleeps 500 ticks = 5 s.
+# - Console on the built-in USB-Serial-JTAG: the board enumerates as
+#   /dev/ttyACM0, and the CDC interface of that same peripheral is the
+#   serial console. Close any serial console before attaching OpenOCD.
+# - ESP_SYSTEM_MEMPROT=n: with memory protection disabled, OpenOCD's
+#   gdb-attach handler takes the plain-halt branch and never resets the
+#   core out from under you.
+# - The watchdogs stay ENABLED on purpose: in the guide we are 
+#   disarming them by hand around `monitor reset halt`.
+
+CONFIG_IDF_TARGET="esp32c5"
+CONFIG_FREERTOS_HZ=100
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_SYSTEM_MEMPROT=n
